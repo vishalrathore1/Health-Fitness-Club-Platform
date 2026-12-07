@@ -26,7 +26,7 @@
     h1 { color: #d6ad55; text-align: center; }
     p { color: #aaa; text-align: center; }
     label { display: block; margin: 18px 0 8px; }
-    input {
+    input, select {
       width: 100%;
       padding: 13px;
       border: 1px solid #444;
@@ -34,6 +34,8 @@
       background: #292929;
       color: white;
     }
+    select { cursor: pointer; }
+    .hidden { display: none; }
     button {
       width: 100%;
       margin-top: 24px;
@@ -61,6 +63,17 @@
       <label for="email">Email Address</label>
       <input id="email" type="email" required placeholder="Enter your email">
 
+      <label for="accountType">Account Type</label>
+      <select id="accountType" required>
+        <option value="individual_member">Individual Member</option>
+        <option value="gym_owner">Gym Owner</option>
+      </select>
+
+      <div id="gymNameGroup" class="hidden">
+        <label for="gymName">Gym Name</label>
+        <input id="gymName" type="text" placeholder="Enter your gym name">
+      </div>
+
       <label for="password">Password</label>
       <input id="password" type="password" minlength="6" required placeholder="Minimum 6 characters">
 
@@ -78,6 +91,15 @@
     const form = document.getElementById("registerForm");
     const message = document.getElementById("message");
     const button = document.getElementById("registerBtn");
+    const accountType = document.getElementById("accountType");
+    const gymNameGroup = document.getElementById("gymNameGroup");
+    const gymNameInput = document.getElementById("gymName");
+
+    accountType.addEventListener("change", () => {
+      const isGymOwner = accountType.value === "gym_owner";
+      gymNameGroup.classList.toggle("hidden", !isGymOwner);
+      gymNameInput.required = isGymOwner;
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -89,12 +111,26 @@
       const fullName = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
+      const selectedAccountType = accountType.value;
+      const gymName = gymNameInput.value.trim();
+
+      if (selectedAccountType === "gym_owner" && !gymName) {
+        message.textContent = "Please enter your gym name.";
+        message.style.color = "#ff7777";
+        button.disabled = false;
+        button.textContent = "Create Account";
+        return;
+      }
 
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          data: { full_name: fullName },
+          data: {
+            full_name: fullName,
+            account_type: selectedAccountType,
+            workspace_name: selectedAccountType === "gym_owner" ? gymName : fullName
+          },
           emailRedirectTo: "https://vishalrathore1.github.io/Health-Fitness-Club-Platform/login.html"
         }
       });
