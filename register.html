@@ -1,1 +1,124 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitClub | Register</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101010;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .register-box {
+      width: min(90%, 400px);
+      padding: 35px;
+      background: #1b1b1b;
+      border: 1px solid #b99545;
+      border-radius: 14px;
+    }
+    h1 { color: #d6ad55; text-align: center; }
+    p { color: #aaa; text-align: center; }
+    label { display: block; margin: 18px 0 8px; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #444;
+      border-radius: 7px;
+      background: #292929;
+      color: white;
+    }
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #d6ad55;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { margin-top: 15px; font-size: 14px; }
+    a { color: #d6ad55; }
+  </style>
+</head>
+<body>
+  <div class="register-box">
+    <h1>FITCLUB</h1>
+    <p>Create your account</p>
+
+    <form id="registerForm">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" required placeholder="Enter your full name">
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" required placeholder="Enter your email">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" minlength="6" required placeholder="Minimum 6 characters">
+
+      <button type="submit" id="registerBtn">Create Account</button>
+      <div id="message" role="status"></div>
+    </form>
+
+    <p>Already have an account? <a href="./login.html">Login</a></p>
+    <p><a href="./index.html">Back to Home</a></p>
+  </div>
+
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerBtn");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "Creating account...";
+      message.textContent = "";
+
+      const fullName = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: "https://vishalrathore1.github.io/Health-Fitness-Club-Platform/login.html"
+        }
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        message.style.color = "#ff7777";
+        button.disabled = false;
+        button.textContent = "Create Account";
+        return;
+      }
+
+      if (data.session) {
+        message.style.color = "#8ee6a0";
+        message.textContent = "Account created successfully! Redirecting...";
+        window.location.href = "./dashboard.html";
+      } else {
+        message.style.color = "#8ee6a0";
+        message.textContent = "Registration successful! Please check your email and confirm your account before logging in.";
+        button.disabled = false;
+        button.textContent = "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>
+
