@@ -1,15 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitClub | Member Intelligence Dashboard</title>
-    <meta http-equiv="refresh" content="0; url=dashboard.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>FitClub | Smart Fitness Business Analytics</title>
+  <style>
+    :root{--gold:#d8b45d;--gold2:#f0cf78;--bg:#0b0b0c;--muted:#b9b9b9}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+    header{height:74px;background:#111;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 5.7%;position:sticky;top:0;z-index:10}
+    .brand{font-size:24px;font-weight:800;letter-spacing:2px;color:var(--gold);text-decoration:none}
+    nav{display:flex;gap:27px;align-items:center}
+    nav a{font-size:13px;color:#ddd;text-decoration:none;transition:color .2s}
+    nav a:hover{color:var(--gold)}
+    .hero{min-height:calc(100vh - 74px);display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 24px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(190,145,48,.14),transparent 48%),linear-gradient(110deg,#090a0b,#15130e 52%,#090a0b)}
+    .hero-inner{max-width:850px;position:relative;z-index:1}
+    .eyebrow{font-size:12px;letter-spacing:5px;font-weight:700;color:var(--gold);margin:0 0 30px}
+    h1{font-size:clamp(42px,6vw,64px);line-height:1.18;margin:0 0 25px;font-weight:800}
+    h1 span{display:block;color:var(--gold);margin-top:3px}
+    .intro{font-size:17px;line-height:1.7;color:#bdbdbd;max-width:760px;margin:0 auto 26px}
+    .cta{display:inline-block;background:linear-gradient(135deg,var(--gold2),#d2a947);color:#17130a;text-decoration:none;font-size:15px;font-weight:700;padding:17px 28px;border-radius:9px;box-shadow:0 8px 28px #d6ad5526;transition:transform .2s,filter .2s}
+    .cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    .section{padding:80px 8%;border-top:1px solid #242424;background:#101112}
+    .section h2{color:var(--gold);font-size:28px;margin:0 0 14px;text-align:center}
+    .section p{color:var(--muted);line-height:1.7;text-align:center;max-width:760px;margin:0 auto}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1050px;margin:35px auto 0}
+    .feature{background:#171b20;border:1px solid #303238;border-radius:12px;padding:24px}
+    .feature h3{color:var(--gold2);margin:0 0 10px;font-size:17px}
+    .feature p{text-align:left;font-size:13px}
+    footer{padding:24px;text-align:center;color:#777;background:#0b0b0c;font-size:12px;border-top:1px solid #242424}
+    @media(max-width:700px){header{height:auto;min-height:70px;padding:16px 5%;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:16px;flex-wrap:wrap}nav a{font-size:12px}.hero{min-height:calc(100vh - 110px);padding:55px 20px}.eyebrow{letter-spacing:3px;font-size:10px}h1{font-size:43px}.intro{font-size:15px}.feature-grid{grid-template-columns:1fr}.section{padding:60px 6%}}
+  </style>
 </head>
 <body>
-    <p>Opening FitClub Dashboard...</p>
-    <script>
-        window.location.replace("./dashboard.html");
-    </script>
+  <header>
+    <a class="brand" href="#home">FITCLUB</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="./dashboard.html">Dashboard</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#technology">Technology</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="eyebrow">HEALTH &amp; FITNESS CLUB MEMBERSHIP PLATFORM</p>
+        <h1>Smart Fitness <span>Business Analytics</span></h1>
+        <p class="intro">Explore membership performance, revenue analysis, payment methods, member engagement and churn risk through an interactive analytics dashboard.</p>
+        <a class="cta" href="./dashboard.html">Explore Dashboard</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About FitClub</h2>
+      <p>A data-driven Health &amp; Fitness Club Membership Platform designed to explore gym membership, revenue, payment methods and attendance insights.</p>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Platform Features</h2>
+      <div class="feature-grid">
+        <article class="feature"><h3>Membership Insights</h3><p>Explore member records and compare Premium and Standard membership plans.</p></article>
+        <article class="feature"><h3>Revenue Analytics</h3><p>Review modeled membership revenue and payment method distribution.</p></article>
+        <article class="feature"><h3>Member Engagement</h3><p>Understand visit frequency, engagement levels and estimated churn risk.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="technology">
+      <h2>Technology</h2>
+      <p>Built around MySQL for database management and SQL analysis, with Microsoft Power BI for interactive analytics and visualization.</p>
+    </section>
+  </main>
+  <footer>FITCLUB · Health &amp; Fitness Club Membership Platform</footer>
 </body>
 </html>
